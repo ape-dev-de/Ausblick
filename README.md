@@ -38,3 +38,20 @@ This project is licensed under the Apache 2.0 License – see the [LICENSE](LICE
 You find the Contributions at the [Contributing.md](CONTRIBUTING.md).
 
 
+
+# Nightly builds
+
+Every night, `main` is built for Linux, macOS (Apple Silicon) and Windows and
+
+published as the pre-release.
+
+A new nightly is only published if `main` changed and all three builds succeeded.
+
+Only the latest nightly is kept, it replaces the previous one.
+
+
+
+
+
+
+

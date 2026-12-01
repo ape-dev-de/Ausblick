@@ -1,0 +1,34 @@
+name: Nightly Build
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - shell: bash
+        run: |
+          [ "$(git rev-parse HEAD)" = "$(git rev-parse -q --verify 'refs/tags/nightly^{commit}' || true)" ] && exit 0
+          go build -o "dist/app-${{ runner.os }}" .
+          
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-${{ runner.os }}
+          path: dist/*
+          if-no-files-found: ignore

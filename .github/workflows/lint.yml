@@ -28,7 +28,13 @@ jobs:
 
       - name: Check formatting
         shell: bash
-        run: test -z "$(gofmt -l .)"
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "Dateien wurden nciht richtig formatiert:"
+            echo "$unformatted"
+            exit 1
+          fi
 
       - uses: golangci/golangci-lint-action@v9
         with:

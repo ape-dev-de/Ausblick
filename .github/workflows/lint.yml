@@ -1,5 +1,17 @@
+name: Lint
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
   lint:
+    name: Lint (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
@@ -15,8 +27,22 @@ jobs:
 
       - name: Check formatting
         shell: bash
-        run: test -z "$(gofmt -l .)"
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "Dateien sind ncihg formatiert"
+            echo "$unformatted"
+            exit 1
+          fi
 
       - uses: golangci/golangci-lint-action@v9
         with:
           version: v2.15
+
+  lint-gate:
+    name: Lint
+    needs: lint
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.lint.result }}" = "success"

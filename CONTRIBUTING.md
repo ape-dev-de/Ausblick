@@ -11,17 +11,25 @@ The PR-agent reviews and describes problems, but makes no code suggestions.
 
 In reviews, the apprentice explains his code in his own words. Code he cannot explain is not merged.
 
-# Git & GitHub
+## Git & GitHub
 
 The apprentice owns the setup: public repo, branch protection, CI, Dependabot, nightly pre-releases via GitHub Actions.
 
-One feature branch per ticket (AUS-<n>-short-name). main stays clean, with no direct pushes.
+One feature branch per ticket (`AUS-<n>-short-name`). `main` stays clean, with no direct pushes.
 
-Conventional Commits with a rationale ("why") in the body. No "init", "wip" or "fix typo" commits on main.
+Conventional Commits with a rationale ("why") in the body. No "init", "wip" or "fix typo" commits on `main`.
 
 Squash merge: PR title = conventional commit, PR body = rationale.
 
 Daily push to the feature branch. A watchdog (IN-423) notifies the apprentice and mentor if no push happened Tue–Fri by 16:00.
+
+### PR title
+
+Format: `AUS-<number>: <type>: <description>`
+
+Allowed types: `feat`, `fix`, `test`, `ci`
+
+Any other title fails the required check `check-title`. The check also runs when the title is edited.
 
 # Cadence (Scrum lite)
 
